@@ -1,0 +1,261 @@
+
+/* Shared control defaults */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Buttons */
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: var(--control-height);
+    padding: var(--space) var(--padding);
+
+    background: var(--color-button);
+    color: var(--color-text);
+
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.admin-button {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.secondary-button,
+#reset-calculator,
+#clear-history-filters {
+    background: var(--gray);
+    color: var(--black);
+
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+
+    min-height: 24px;
+    padding: 4px 8px;
+
+    justify-self: start;
+    align-self: start;
+}
+
+.icon-button {
+    width: var(--control-height);
+    height: var(--control-height);
+    flex: 0 0 auto;
+    padding: 0;
+}
+
+/* Dropdowns */
+
+select {
+    height: var(--control-height);
+    min-height: var(--control-height);
+    padding: 0 var(--padding);
+
+    background: var(--color-button);
+    color: var(--color-text);
+
+    text-align: left;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+/* Typable fields */
+
+input:not([type="checkbox"], [type="radio"], [type="file"]),
+textarea {
+    background: var(--color-input);
+    color: var(--color-input-text);
+}
+
+input:not([type="checkbox"], [type="radio"], [type="file"]) {
+    height: var(--control-height);
+    min-height: var(--control-height);
+    padding: 0 var(--padding);
+}
+
+textarea {
+    padding: var(--space) var(--padding);
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-input-text);
+    opacity: 1;
+}
+
+input::placeholder {
+    line-height: var(--line);
+}
+
+/* Control states */
+
+button:disabled,
+select:disabled,
+input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+:where(button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
+/* Content boxes */
+
+.ui-box {
+    background: var(--color-box);
+    color: var(--color-text);
+    padding: var(--padding);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ui-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space);
+    min-width: 0;
+}
+
+.ui-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space);
+    min-width: 0;
+}
+
+.ui-row > * {
+    min-width: 0;
+}
+
+.ui-grow {
+    flex: 1 1 120px;
+}
+
+/* Player pictures */
+
+.ui-avatar {
+    display: grid;
+    place-items: center;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    flex: 0 0 auto;
+
+    background: var(--color-button);
+    color: var(--color-text);
+    border: 2px solid var(--light-blue);
+
+    overflow: hidden;
+}
+
+.ui-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Independently aligned icons */
+
+.ui-emoji {
+    font-family:
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Noto Color Emoji",
+        sans-serif;
+
+    line-height: 1;
+}
+
+.ui-icon-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space);
+    min-width: 0;
+}
+
+.ui-icon-label > .ui-emoji {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+}
+
+.ui-icon-label > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.move-up,
+.move-down,
+.history-item-controls button:not(.drag-handle) {
+    font-family:
+        Arial,
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Noto Color Emoji",
+        sans-serif;
+
+    line-height: 1;
+}
+
+/* Pixel drag handle */
+
+.drag-handle {
+    font-size: 0;
+    cursor: grab;
+}
+
+.drag-handle::before {
+    content: "";
+    width: 12px;
+    height: 16px;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath fill='white' d='M2 2h3v3H2z M7 2h3v3H7z M2 7h3v3H2z M7 7h3v3H7z M2 12h3v3H2z M7 12h3v3H7z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+/* Dates and rating changes */
+
+.ui-date {
+    color: var(--gray);
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+    white-space: nowrap;
+}
+
+.elo-positive {
+    color: var(--green);
+}
+
+.elo-negative {
+    color: var(--red);
+}
+
+.elo-neutral {
+    color: var(--white);
+}

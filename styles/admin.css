@@ -1,0 +1,270 @@
+
+/* Management panels */
+
+.admin-panel {
+    display: grid;
+    gap: var(--padding);
+
+    padding: var(--padding);
+    margin-bottom: var(--padding);
+
+    background: var(--color-background);
+    min-width: 0;
+}
+
+/* Administrator navigation */
+
+.admin-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space);
+}
+
+.admin-tabs button[aria-pressed="true"] {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+/* Management sections */
+
+.player-admin-tab,
+.admin-section {
+    display: grid;
+    gap: var(--space);
+    min-width: 0;
+}
+
+.player-admin-tab {
+    gap: var(--padding);
+}
+
+.admin-section > h3,
+.player-admin-dialog .picture-editor > h3 {
+    background: var(--orange);
+    padding: var(--space) var(--padding);
+}
+
+.admin-manage-controls select,
+.admin-register-controls input,
+.rename-form input {
+    flex: 1 1 120px;
+    min-width: 0;
+}
+
+.admin-manage-controls button,
+.admin-register-controls button,
+.rename-form button {
+    flex: 0 0 auto;
+}
+
+/* Suppress instructional text */
+
+.admin-note,
+#pin-instructions,
+.history-editor-grid > small.history-ratings {
+    display: none;
+}
+
+/* Administrator forms */
+
+.admin-form,
+.admin-form label {
+    display: grid;
+    gap: var(--space);
+    min-width: 0;
+}
+
+.admin-form :is(input, select),
+.format-admin > select {
+    width: 100%;
+}
+
+.admin-panel h3:not(:first-child) {
+    margin-top: var(--space);
+}
+
+/* Format and picture management */
+
+.format-admin,
+.picture-editor {
+    display: grid;
+    gap: var(--space);
+    min-width: 0;
+}
+
+.format-admin-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space);
+}
+
+.format-admin-controls input {
+    flex: 1 1 120px;
+}
+
+.format-membership-status,
+#history-pending-count {
+    background: var(--color-box);
+    padding: var(--padding);
+
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+    overflow-wrap: anywhere;
+}
+
+.picture-editor-preview:empty {
+    display: none;
+}
+
+.picture-editor-preview {
+    justify-self: start;
+}
+
+/* Player enrollment */
+
+.enrollment-list {
+    display: grid;
+    gap: var(--space);
+}
+
+.enrollment-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--padding);
+}
+
+.enrollment-row > span {
+    flex: 1 1 120px;
+    min-width: 0;
+}
+
+.enrollment-row > button {
+    flex: 0 0 auto;
+}
+
+/* Dialogs */
+
+dialog {
+    background: var(--color-panel);
+    color: var(--color-text);
+
+    border: 0;
+    border-radius: 0;
+
+    width: min(480px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+
+    padding: var(--section-gap);
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: var(--color-background);
+    opacity: 0.85;
+}
+
+dialog > form {
+    margin-top: var(--padding);
+}
+
+/* Player editor */
+
+.player-admin-dialog {
+    width: min(560px, calc(100vw - 24px));
+}
+
+.player-admin-dialog[open] {
+    display: grid;
+    gap: var(--padding);
+}
+
+.player-admin-dialog .picture-editor {
+    grid-template-columns:
+        80px minmax(0, 1fr);
+
+    align-items: center;
+    gap: var(--padding);
+}
+
+.player-admin-dialog .picture-editor > h3,
+.player-admin-dialog .picture-editor > p {
+    grid-column: 1 / -1;
+}
+
+.player-admin-dialog .picture-editor > .controls {
+    grid-column: 2;
+}
+
+.close-player-editor {
+    justify-self: end;
+}
+
+/* Format creation */
+
+.format-name-dialog {
+    width: min(400px, calc(100vw - 24px));
+}
+
+.new-format-form {
+    display: grid;
+    gap: var(--padding);
+}
+
+.new-format-form input {
+    width: 100%;
+}
+
+/* Historical editor */
+
+#history-edit-dialog {
+    width: min(640px, calc(100vw - 24px));
+}
+
+#history-edit-content {
+    margin: 8px 0;
+}
+
+.history-editor-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+
+    gap: var(--padding);
+}
+
+.history-editor-field {
+    display: grid;
+    gap: var(--space);
+    min-width: 0;
+}
+
+.history-editor-field span {
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+    color: var(--gray);
+}
+
+.history-editor-field :is(input, select) {
+    width: 100%;
+}
+
+.editor-full-width {
+    grid-column: 1 / -1;
+}
+
+/* PIN prompt */
+
+#admin-pin-dialog {
+    width: min(360px, calc(100vw - 24px));
+}
+
+#admin-pin-input {
+    width: 100%;
+    margin: 8px 0 0;
+
+    text-align: center;
+    -webkit-text-security: disc;
+}

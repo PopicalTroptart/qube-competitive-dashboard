@@ -1,0 +1,221 @@
+
+/* History navigation */
+
+#history-navigation {
+    display: grid;
+    gap: var(--space);
+    margin-bottom: var(--padding);
+}
+
+#history-search {
+    width: 100%;
+}
+
+.history-window:has(
+    #history-admin-panel:not([hidden])
+) #history-navigation {
+    display: none;
+}
+
+/* Shared history filters */
+
+.history-filter-details,
+.profile-filter-details {
+    background: var(--color-box);
+    min-width: 0;
+}
+
+.history-filter-details > summary,
+.profile-filter-details > summary {
+    background: var(--color-button);
+
+    padding: var(--space) var(--padding);
+    min-height: var(--control-height);
+
+    cursor: pointer;
+}
+
+.history-filter-grid,
+.profile-filter-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    grid-auto-flow: row;
+    reading-flow: grid-rows;
+
+    gap: var(--padding);
+    padding: var(--padding);
+}
+
+.history-filter-grid label,
+.profile-filter-field {
+    display: grid;
+    gap: var(--space);
+    min-width: 0;
+
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+}
+
+.history-filter-grid :is(input, select),
+.profile-filter-field :is(input, select) {
+    width: 100%;
+    min-width: 0;
+
+    font-size: var(--text);
+    line-height: var(--line);
+}
+
+/* Sort controls above filtering */
+
+.history-filter-grid > label:has(#history-sort),
+.profile-filter-grid > .profile-full-width {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+.filter-full-width {
+    grid-column: 1 / -1;
+}
+
+#clear-history-filters {
+    margin: 0 8px 8px;
+}
+
+.history-toolbar {
+    margin-bottom: var(--padding);
+}
+
+/* Historical records */
+
+#tournament-history {
+    display: grid;
+    gap: var(--space);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.history-entry,
+.history-match {
+    display: grid;
+    gap: var(--space);
+    min-width: 0;
+
+    padding: var(--padding);
+    background: var(--color-box);
+}
+
+.history-content {
+    display: grid;
+    gap: var(--space);
+    min-width: 0;
+}
+
+.history-label {
+    font-size: var(--text);
+    line-height: var(--line);
+}
+
+.history-match-count,
+.history-result-count {
+    color: var(--gray);
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+}
+
+.history-match-count {
+    display: block;
+}
+
+/* Rating information */
+
+.history-ratings,
+.match-rating-lines {
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+    overflow-wrap: anywhere;
+}
+
+.history-content .match-rating-lines,
+.history-ratings {
+    color: var(--gray);
+}
+
+/* Expandable records */
+
+#tournament-history summary,
+.history-filter-details > summary,
+.profile-filter-details > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: var(--space);
+    list-style: none;
+
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+#tournament-history summary::before,
+.history-filter-details > summary::before,
+.profile-filter-details > summary::before {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+    flex: none;
+
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+details[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+summary .history-match-count {
+    flex-basis: 100%;
+}
+
+.tournament-match-list {
+    display: grid;
+    gap: var(--space);
+
+    list-style: none;
+    margin: 4px 0;
+    padding: var(--space);
+
+    background: var(--color-panel);
+}
+
+/* Historical editing */
+
+.history-item-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space);
+}
+
+.history-item-controls button {
+    width: var(--control-height);
+    height: var(--control-height);
+
+    padding: 0;
+    flex: none;
+}
+
+.editable-history-target {
+    cursor: context-menu;
+}
+
+.editable-history-target:focus-visible {
+    outline: 2px solid var(--white);
+}

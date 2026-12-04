@@ -1,0 +1,264 @@
+
+/* Fullscreen workspace */
+
+#player-profile.profile-fullscreen {
+    width: 100vw;
+    height: 100dvh;
+
+    max-width: 100vw;
+    max-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    background: var(--color-background);
+}
+
+#player-profile.profile-fullscreen[open],
+.profile-fullscreen #profile-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+
+#player-profile.profile-fullscreen > form {
+    display: none;
+}
+
+/* Profile toolbar */
+
+.profile-toolbar,
+.profile-toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--padding);
+}
+
+.profile-toolbar {
+    padding: var(--padding);
+    flex: none;
+    background: var(--color-panel);
+}
+
+.profile-toolbar h2 {
+    flex: 1 1 180px;
+}
+
+.profile-format-label {
+    color: var(--yellow);
+}
+
+/* Comparison layout */
+
+.profile-workspace-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(var(--profile-count, 1), minmax(0, 1fr));
+
+    grid-template-rows: minmax(0, 1fr);
+
+    flex: 1;
+    min-height: 0;
+
+    gap: var(--padding);
+    padding: var(--padding);
+
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.profile-pane {
+    container-type: inline-size;
+}
+
+/* Player identity */
+
+.profile-player-heading {
+    display: flex;
+    align-items: center;
+
+    gap: var(--padding);
+    margin-bottom: var(--padding);
+}
+
+.profile-avatar,
+.picture-editor-avatar {
+    width: 80px;
+    height: 80px;
+
+    font-size: var(--text-title);
+}
+
+.profile-identity {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.remove-profile {
+    width: var(--control-height);
+    padding: 0;
+    flex: none;
+}
+
+.profile-muted {
+    color: var(--gray);
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+}
+
+.profile-preview-notice {
+    background: var(--color-box);
+    padding: var(--padding);
+    margin-bottom: var(--padding);
+}
+
+/* Compact player statistics */
+
+.profile-stat-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: var(--space);
+    margin: 0;
+}
+
+.profile-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: var(--space);
+
+    background: var(--color-box);
+    padding: var(--space) var(--padding);
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-stat dt {
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+    color: var(--gray);
+}
+
+.profile-stat dd {
+    margin: 0;
+
+    font-size: var(--text);
+    line-height: var(--line);
+}
+
+/* Responsive statistic columns */
+
+@container (max-width: 560px) {
+    .profile-stat-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 360px) {
+    .profile-stat-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Graph */
+
+.profile-graph-section,
+.profile-history {
+    display: grid;
+    gap: var(--space);
+
+    margin-top: var(--section-gap);
+    min-width: 0;
+}
+
+.profile-elo-graph {
+    width: 100%;
+    height: auto;
+    max-width: 560px;
+}
+
+.profile-graph-label {
+    fill: var(--white);
+
+    font-family: var(--font);
+    font-size: var(--text-small);
+}
+
+.profile-graph-gridline {
+    stroke: var(--medium-blue);
+}
+
+.profile-graph-line {
+    stroke: var(--white);
+    stroke-width: 2px;
+}
+
+.profile-graph-point {
+    fill: var(--white);
+
+    stroke: var(--color-panel);
+    stroke-width: 1px;
+
+    cursor: crosshair;
+}
+
+.profile-graph-point:hover {
+    stroke: var(--medium-blue);
+    stroke-width: 2px;
+}
+
+.profile-graph-point.preview-point {
+    fill: var(--color-panel);
+    stroke: var(--white);
+    stroke-width: 2px;
+}
+
+/* Personal match history */
+
+.personal-match-row {
+    display: grid;
+    gap: var(--space);
+
+    padding: var(--padding);
+    margin-bottom: var(--space);
+
+    background: var(--color-box);
+    overflow-wrap: anywhere;
+}
+
+.personal-match-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space);
+}
+
+.personal-match-heading > span:last-child {
+    margin-left: auto;
+}
+
+/* Narrow comparison windows */
+
+@media (max-width: 900px) {
+    .profile-workspace-grid {
+        grid-template-columns:
+            repeat(
+                var(--profile-count, 1),
+                minmax(min(100%, 280px), 1fr)
+            );
+    }
+}

@@ -1,0 +1,135 @@
+
+@font-face {
+    font-family: Minecraftia;
+    src: url("../fonts/Minecraftia-Regular.ttf") format("truetype");
+
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+
+    ascent-override: 200%;
+    descent-override: 0%;
+    line-gap-override: 0%;
+}
+
+:root {
+    /* Color palette */
+
+    --purple: #211b28;
+    --panel-blue: #16204d;
+    --blue: #2c4199;
+    --medium-blue: #5884ba;
+    --light-blue: #8a8adc;
+
+    --orange: #ba6d2c;
+    --yellow: #e5e533;
+    --green: #00d93a;
+    --red: #ff0000;
+
+    --white: #ffffff;
+    --gray: #bfbfbf;
+    --black: #000000;
+
+    /* Component colors */
+
+    --color-background: var(--purple);
+    --color-panel: var(--panel-blue);
+    --color-box: var(--blue);
+    --color-button: var(--medium-blue);
+    --color-input: var(--blue);
+
+    --color-text: var(--white);
+    --color-input-text: var(--gray);
+
+    /* Typography */
+
+    --font: Minecraftia, monospace;
+
+    --text-small: 12px;
+    --text: 16px;
+    --text-heading: 24px;
+    --text-title: 32px;
+
+    --line-small: 16px;
+    --line: 24px;
+    --line-heading: 32px;
+    --line-title: 40px;
+
+    /* Dimensions */
+
+    --space: 4px;
+    --padding: 8px;
+    --section-gap: 12px;
+
+    --control-height: 32px;
+    --avatar-size: 32px;
+    --panel-corner: 4px;
+
+    /* Default appearance */
+
+    color-scheme: dark;
+
+    font-family: var(--font);
+    font-size: var(--text);
+    line-height: var(--line);
+
+    font-synthesis: none;
+}
+
+/* Document defaults */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    text-align: left;
+}
+
+/* Typography defaults */
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: var(--text-title);
+    line-height: var(--line-title);
+}
+
+h2 {
+    font-size: var(--text-heading);
+    line-height: var(--line-heading);
+}
+
+h3,
+h4 {
+    font-size: var(--text);
+    line-height: var(--line);
+}
+
+small {
+    font-size: var(--text-small);
+    line-height: var(--line-small);
+}
+
+strong,
+b {
+    font-weight: 400;
+}
+
+[hidden] {
+    display: none !important;
+}

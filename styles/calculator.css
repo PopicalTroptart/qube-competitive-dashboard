@@ -1,0 +1,157 @@
+
+/* Custom players */
+
+#custom-player-name {
+    flex: 1 1 100px;
+}
+
+#custom-player-elo,
+.custom-elo-input {
+    width: 88px;
+}
+
+/* Calculator lists */
+
+#custom-player-list,
+#matches,
+#match-results {
+    display: grid;
+    gap: var(--space);
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#custom-player-list:empty,
+#matches:empty,
+#match-results:empty {
+    display: none;
+}
+
+#custom-player-list li,
+#matches > li,
+#match-results > li {
+    background: var(--color-box);
+    padding: var(--padding);
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#custom-player-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space);
+}
+
+#custom-player-list li > span {
+    flex: 1 1 80px;
+    min-width: 0;
+}
+
+/* Match entry layout */
+
+#calculator {
+    display: grid;
+    gap: var(--padding);
+    min-width: 0;
+}
+
+#matches {
+    counter-reset: match-number;
+    container-type: inline-size;
+}
+
+#matches > li {
+    counter-increment: match-number;
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) auto;
+
+    grid-template-areas:
+        "number actions"
+        "fields fields";
+
+    align-items: center;
+    gap: var(--space);
+}
+
+#matches > li::before {
+    content: "Match " counter(match-number);
+    grid-area: number;
+}
+
+.match-fields {
+    grid-area: fields;
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+    gap: var(--space);
+}
+
+.match-fields select {
+    width: 100%;
+}
+
+.match-fields .outcome {
+    grid-column: 1 / -1;
+}
+
+/* Match controls */
+
+.match-controls {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space);
+}
+
+.match-controls button {
+    width: var(--control-height);
+    height: var(--control-height);
+    padding: 0;
+    flex: none;
+}
+
+/* Automatic preview */
+
+.preview-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+
+    background: var(--orange);
+    padding: var(--space) var(--padding);
+}
+
+.preview-toggle input {
+    margin: 0;
+    accent-color: var(--medium-blue);
+}
+
+/* Dragging feedback */
+
+.dragging {
+    opacity: 0.4;
+}
+
+/* Very narrow match boxes */
+
+@container (max-width: 230px) {
+    #matches > li {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "number"
+            "actions"
+            "fields";
+    }
+}
