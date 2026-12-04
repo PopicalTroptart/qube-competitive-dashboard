@@ -1,0 +1,309 @@
+
+@font-face {
+    font-family: "Minecraftia";
+    src: url("./fonts/Minecraftia-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Qube palette */
+    --purple: #41354f;
+    --blue: #2c4199;
+    --orange: #ba6d2c;
+    --yellow: #c5c52c;
+    --light-blue: #8a8adc;
+    --medium-blue: #5884ba;
+    --green: #00bb32;
+    --red: #dc0000;
+    --white: #ffffff;
+    --black: #000000;
+
+    /* Shared design tokens */
+    --border: var(--light-blue);
+    --muted: var(--white);
+    --radius: 0px;
+    --spacing: 12px;
+    --border-width: 2px;
+    --control-height: 32px;
+
+    --pixel-font: "Minecraftia", monospace;
+
+    font-family: var(--pixel-font);
+    font-size: 16px;
+    font-synthesis: none;
+    color-scheme: dark;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body *, body *::before, body *::after {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body [hidden] {
+    display: none !important;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--purple);
+    color: var(--white);
+}
+
+html body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding: 12px;
+    gap: 12px;
+    font-family: var(--pixel-font);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+body > header {
+    flex-shrink: 0;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    background: transparent;
+    border: none;
+}
+
+body h1 {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 400;
+    margin: 0;
+}
+
+body h2 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 400;
+    margin: 0 0 8px;
+}
+
+body h3 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    margin: 0 0 8px;
+}
+
+body h4 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    margin: 0 0 8px;
+}
+
+body p {
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+}
+
+body small,
+body .admin-note,
+body .profile-muted {
+    font-size: 12px;
+    line-height: 16px;
+    color: inherit;
+}
+
+body a {
+    color: var(--yellow);
+}
+
+body button,
+body input,
+body select,
+body textarea {
+    font-family: var(--pixel-font);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--control-height);
+    padding: 4px 8px;
+    border: 2px solid var(--light-blue);
+}
+
+body button {
+    background: var(--medium-blue);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+body button:hover:not(:disabled) {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+body button:disabled,
+body select:disabled,
+body input:disabled {
+    background: var(--purple);
+    color: var(--light-blue);
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+body input,
+body select,
+body textarea {
+    background: var(--purple);
+    color: var(--white);
+}
+
+body input::placeholder,
+body textarea::placeholder {
+    color: var(--white);
+    opacity: 0.7;
+}
+
+body select {
+    text-overflow: ellipsis;
+}
+
+body input[type="checkbox"],
+body input[type="radio"] {
+    min-height: 0;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--yellow);
+}
+
+body :is(button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+body .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+body .controls > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+body .page-columns {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    gap: 12px;
+}
+
+body .workspace-window {
+    min-height: 0;
+    min-width: 0;
+    padding: 12px;
+    background: var(--blue);
+    color: var(--white);
+    border: 2px solid var(--light-blue);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+body .workspace-heading {
+    position: sticky;
+    top: -12px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: -12px -12px 12px;
+    padding: 12px;
+    background: var(--blue);
+    border-bottom: 2px solid var(--light-blue);
+}
+
+body .workspace-heading h2 {
+    margin: 0;
+}
+
+body .workspace-heading button {
+    font-size: 12px;
+    line-height: 16px;
+}
+
+body .window-group {
+    padding: 12px 0 0;
+    margin: 12px 0 0;
+    border-top: 2px solid var(--light-blue);
+}
+
+body .window-group:first-of-type {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+}
+
+body dialog {
+    width: min(480px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+    background: var(--blue);
+    color: var(--white);
+    border: 2px solid var(--light-blue);
+    overflow-y: auto;
+}
+
+body dialog::backdrop {
+    background: var(--purple);
+    opacity: 0.85;
+}
+
+body dialog input {
+    max-width: 100%;
+}
+
+body dialog > form {
+    margin-top: 12px;
+}
+
+body hr {
+    border: 0;
+    border-top: 2px solid var(--light-blue);
+}
+
+body * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--light-blue) var(--purple);
+}
+
+body *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+body *::-webkit-scrollbar-track {
+    background: var(--purple);
+}
+
+body *::-webkit-scrollbar-thumb {
+    background: var(--light-blue);
+    border: 2px solid var(--purple);
+}

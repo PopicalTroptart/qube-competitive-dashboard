@@ -1,0 +1,433 @@
+
+/* Compact spacing system */
+
+:root {
+    --gap-small: 4px;
+    --gap-normal: 8px;
+    --gap-large: 12px;
+    --control-height: 32px;
+}
+
+html body {
+    padding: 8px;
+    gap: 8px;
+    line-height: 20px;
+    text-align: left;
+}
+
+body h1,
+body h2,
+body h3,
+body h4 {
+    margin-top: 0;
+    margin-bottom: 4px;
+    text-align: left;
+}
+
+body > header {
+    text-align: left;
+}
+
+body p {
+    margin: 4px 0;
+    text-align: left;
+}
+
+/* Control alignment */
+
+body button:where(:not(.player-name, .player-badge)) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    height: auto;
+    min-height: var(--control-height);
+    padding: 4px 8px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 24px;
+    white-space: normal;
+}
+
+body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body select {
+    height: auto;
+    min-height: var(--control-height);
+    padding: 2px 8px;
+    line-height: 24px;
+    text-align: left;
+}
+
+body select {
+    text-align-last: left;
+}
+
+body input[type="checkbox"] {
+    flex-shrink: 0;
+    align-self: center;
+}
+
+body .controls,
+body .admin-panel .controls,
+body .format-admin-controls {
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+body .admin-panel .controls button {
+    flex: 0 1 auto;
+}
+
+/* Main windows */
+
+body .page-columns {
+    gap: 8px;
+}
+
+body .workspace-window {
+    padding: 8px;
+}
+
+body .workspace-heading {
+    top: 0;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px;
+    margin: -8px -8px 8px;
+}
+
+body .workspace-heading h2 {
+    flex: 0 1 auto;
+    margin: 0;
+    text-align: left;
+    line-height: 32px;
+}
+
+body .workspace-heading button {
+    flex: 0 1 auto;
+    margin: 0;
+}
+
+body .window-group {
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+body .window-group h3 {
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+/* Calculator */
+
+body #custom-player-form,
+body #custom-player-list li {
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4px;
+}
+
+body #custom-player-list li {
+    padding: 4px;
+    margin: 4px 0;
+}
+
+body #matches > li {
+    padding: 4px;
+    margin-bottom: 4px;
+    gap: 4px;
+    align-items: center;
+}
+
+body #matches > li:has(> .match-fields):has(> .match-controls) {
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, auto);
+
+    grid-template-areas:
+        "number actions"
+        "fields fields";
+}
+
+body #matches > li::before {
+    grid-area: number;
+    align-self: center;
+    padding-left: 4px;
+}
+
+body #matches > li > .match-fields {
+    grid-area: fields;
+}
+
+body #matches > li > .match-controls {
+    grid-area: actions;
+    width: auto;
+    min-width: 0;
+    justify-content: flex-start;
+}
+
+body .match-fields {
+    align-items: center;
+    text-align: left;
+    gap: 4px;
+}
+
+body .match-fields select {
+    margin: 0;
+}
+
+body .match-controls button,
+body .history-item-controls button {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    line-height: 24px;
+}
+
+body .preview-toggle {
+    justify-content: flex-start;
+    margin: 8px 0;
+}
+
+body #match-results > li {
+    padding: 4px 8px;
+    margin-bottom: 4px;
+}
+
+/* Leaderboard */
+
+body .leaderboard-table {
+    border-spacing: 0 4px;
+}
+
+body .leaderboard-table th,
+body .leaderboard-table td {
+    padding: 4px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+body .leaderboard-table td:first-child,
+body .leaderboard-table th:last-child,
+body .leaderboard-table td:last-child {
+    text-align: left;
+}
+
+body .leaderboard-player-identity {
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4px;
+}
+
+body .leaderboard-player-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    text-align: left;
+}
+
+body button.player-name {
+    text-align: left;
+}
+
+body .player-badges {
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0;
+}
+
+body button.player-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+}
+
+body .leaderboard-elo-change {
+    margin-top: 0;
+}
+
+body .all-time-records {
+    text-align: left;
+    padding: 8px;
+    margin-top: 8px;
+}
+
+/* History */
+
+body #history-navigation {
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+body #tournament-history .history-entry,
+body .tournament-match-list > li,
+body .personal-match-row {
+    padding: 8px;
+    margin-bottom: 4px;
+}
+
+body .history-content p,
+body .personal-match-row p {
+    margin: 0;
+}
+
+body .tournament-match-list {
+    margin-top: 4px;
+}
+
+body .history-draft-entry,
+body .history-draft-entry:has(> details),
+body .history-match:has(> .history-item-controls) {
+    gap: 4px;
+}
+
+body .history-item-controls,
+body .history-draft-entry > .history-item-controls {
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+body .history-toolbar {
+    justify-content: flex-start;
+    margin-bottom: 4px;
+}
+
+body .history-filter-grid,
+body .profile-filter-grid {
+    align-items: end;
+    gap: 4px;
+    padding: 8px;
+}
+
+/* Administrator forms */
+
+body .admin-panel {
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+body .admin-panel h3,
+body .admin-panel h4 {
+    text-align: left;
+    margin-bottom: 4px;
+}
+
+body .admin-form {
+    gap: 4px;
+    margin: 4px 0;
+}
+
+body #manage-player {
+    padding-bottom: 8px;
+}
+
+body .format-admin,
+body .picture-editor {
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+body .picture-editor-preview {
+    justify-self: start;
+    justify-content: flex-start;
+    align-self: center;
+}
+
+body .picture-editor:has(.picture-editor-preview:empty) .admin-note {
+    grid-column: 1 / -1;
+    text-align: left;
+}
+
+/* Player profiles */
+
+body .profile-workspace-grid {
+    gap: 8px;
+    padding: 8px;
+}
+
+body .profile-pane {
+    padding: 8px;
+}
+
+body .profile-player-heading {
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+body .profile-identity {
+    text-align: left;
+}
+
+body .profile-stat-grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+    align-items: stretch;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+body .profile-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 4px 8px;
+    text-align: left;
+}
+
+body #profile-content .profile-stat dt {
+    margin: 0;
+    line-height: 16px;
+}
+
+body #profile-content .profile-stat dd {
+    margin: 0;
+    line-height: 24px;
+}
+
+body .profile-graph-section,
+body .profile-history {
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+body .profile-elo-graph {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 560px;
+    max-height: 240px;
+    margin: 4px 0;
+}
+
+body .personal-match-heading > span:last-child {
+    margin-left: 0;
+}
+
+/* Dialogs */
+
+body dialog {
+    padding: 12px;
+}
+
+body dialog h2 {
+    text-align: left;
+}
+
+body dialog > form {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 8px;
+}
+
+body #player-profile.profile-fullscreen > form {
+    display: none;
+}

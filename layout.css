@@ -1,0 +1,491 @@
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #eeeeee;
+
+    --border: #d4d4d4;
+    --muted: #666;
+    --spacing: 16px;
+    --radius: 6px;
+}
+
+/* Fixed Page Layout */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 14px;
+    gap: 14px;
+}
+
+.page-header {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    margin: 4px 0;
+    font-size: 1.65rem;
+}
+
+.page-columns {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 0.85fr)
+        minmax(0, 1.1fr);
+
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    gap: 14px;
+}
+
+.workspace-window {
+    min-width: 0;
+    min-height: 0;
+    padding: var(--spacing);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.workspace-heading {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    margin: calc(-1 * var(--spacing))
+            calc(-1 * var(--spacing))
+            var(--spacing);
+
+    padding: var(--spacing);
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.workspace-heading h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.window-group + .window-group,
+.all-time-records {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.window-tabs {
+    display: none;
+}
+
+/* General Typography and Controls */
+
+h3 {
+    font-size: 1rem;
+    margin: 0 0 12px;
+}
+
+p {
+    margin: 10px 0;
+    line-height: 1.45;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    font-size: 0.875rem;
+    padding: 8px 10px;
+    max-width: 100%;
+    min-width: 0;
+
+    border: 1px solid #bcbcbc;
+    border-radius: 4px;
+    background: white;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: #f4f4f4;
+}
+
+button:hover:not(:disabled) {
+    background: #e8e8e8;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+:focus-visible {
+    outline: 2px solid #666;
+    outline-offset: 2px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+p[role="status"] {
+    font-size: 0.85rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+p[role="status"]:empty,
+ul:empty,
+ol:empty {
+    display: none;
+}
+
+/* Custom Players */
+
+#custom-player-name {
+    flex: 1 1 125px;
+}
+
+#custom-player-elo,
+.custom-elo-input {
+    width: 85px;
+}
+
+#custom-player-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+}
+
+#custom-player-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+#custom-player-list li span {
+    flex: 1;
+    min-width: 70px;
+    overflow-wrap: anywhere;
+}
+
+.custom-player-label {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+/* Calculator */
+
+#matches {
+    padding-left: 22px;
+    margin: 0 0 16px;
+}
+
+#matches > li {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.match-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+}
+
+.match-fields select {
+    width: 100%;
+}
+
+.match-fields .outcome {
+    grid-column: 1 / -1;
+}
+
+.match-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.match-controls button {
+    padding: 4px 8px;
+    min-width: 28px;
+}
+
+.preview-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    margin: 14px 0;
+}
+
+.preview-toggle input {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.drag-handle {
+    cursor: grab;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.dragging {
+    opacity: 0.4;
+}
+
+#match-results {
+    padding-left: 22px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#match-results li {
+    margin-bottom: 10px;
+}
+
+/* Leaderboard */
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+    padding: 11px 5px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-table th {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.leaderboard-table th:first-child {
+    width: 42px;
+}
+
+.leaderboard-table th:last-child {
+    width: 64px;
+}
+
+.leaderboard-table th:last-child,
+.leaderboard-table td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-name {
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+.player-badge {
+    border: none;
+    background: none;
+    font-size: 1rem;
+    padding: 2px;
+}
+
+.player-badge:hover {
+    transform: scale(1.15);
+}
+
+.all-time-records p {
+    font-size: 0.875rem;
+}
+
+/* Competitive History */
+
+#tournament-history {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.history-entry,
+.history-match {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e4e4e4;
+}
+
+.history-entry:last-child,
+.history-match:last-child {
+    border-bottom: none;
+}
+
+.history-content,
+.history-entry > details {
+    flex: 1;
+    min-width: 0;
+}
+
+.history-label {
+    font-size: 0.9rem;
+}
+
+.history-content p {
+    margin: 5px 0;
+}
+
+.history-ratings,
+.history-match-count {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+#tournament-history summary {
+    cursor: pointer;
+    line-height: 1.6;
+}
+
+.tournament-match-list {
+    list-style: none;
+    margin: 10px 0 0 5px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+}
+
+/* Player Profiles */
+
+dialog {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+    max-width: calc(100vw - 28px);
+    max-height: calc(100dvh - 28px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+#player-profile {
+    width: 420px;
+}
+
+#profile-content dt {
+    font-weight: bold;
+}
+
+#profile-content dd {
+    margin: 4px 0 16px;
+}
+
+/* Small Screen Window Selector */
+
+@media (max-width: 950px) {
+    body {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .page-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workspace-window {
+        display: none;
+    }
+
+    body:has(#window-history:checked) .history-window,
+    body:has(#window-leaderboard:checked) .leaderboard-window,
+    body:has(#window-calculator:checked) .calculator-window {
+        display: block;
+    }
+
+    .window-tabs {
+        display: flex;
+        flex-shrink: 0;
+        gap: 5px;
+    }
+
+    .window-tabs label {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .window-tabs input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .window-tabs span {
+        display: block;
+        padding: 10px 4px;
+        font-size: 0.85rem;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
+    .window-tabs input:checked + span {
+        background: #333;
+        color: white;
+    }
+
+    .window-tabs input:focus-visible + span {
+        outline: 2px solid #666;
+        outline-offset: 2px;
+    }
+}

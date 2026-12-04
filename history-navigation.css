@@ -1,0 +1,148 @@
+
+/* Explicit Desktop Window Positions */
+
+@media (min-width: 951px) {
+    .page-columns {
+        direction: ltr;
+
+        grid-template-areas:
+            "calculator leaderboard history";
+
+        grid-template-columns:
+            minmax(0, 1.1fr)
+            minmax(0, 0.85fr)
+            minmax(0, 1.15fr);
+
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    .calculator-window {
+        grid-area: calculator;
+    }
+
+    .leaderboard-window {
+        grid-area: leaderboard;
+    }
+
+    .history-window {
+        grid-area: history;
+    }
+}
+
+/* History Navigation */
+
+#history-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#history-search {
+    width: 100%;
+    padding: 10px 12px;
+}
+
+.history-filter-details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fafafa;
+}
+
+.history-filter-details > summary {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    user-select: none;
+}
+
+.history-filter-details[open] > summary {
+    border-bottom: 1px solid var(--border);
+}
+
+.history-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+}
+
+.history-filter-grid input,
+.history-filter-grid select {
+    width: 100%;
+    min-width: 0;
+    font-size: 0.8rem;
+}
+
+.filter-full-width {
+    grid-column: 1 / -1;
+}
+
+#clear-history-filters {
+    align-self: flex-start;
+    background: transparent;
+    font-size: 0.75rem;
+    padding: 5px 9px;
+}
+
+#clear-history-filters:hover {
+    background: #eeeeee;
+}
+
+.history-result-count {
+    margin: 0 0 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+#history-filter-message {
+    margin: 0;
+    color: #a33;
+}
+
+/* Disable Navigation While Editing History */
+
+.history-window:has(
+    #history-admin-panel:not([hidden])
+) #history-navigation {
+    display: none;
+}
+
+/* Keep the Independent Scrollable Windows */
+
+.workspace-window {
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+/* Small Screen Filters */
+
+@media (max-width: 420px) {
+    .history-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .filter-full-width {
+        grid-column: auto;
+    }
+}
+
+/* Small Screen Window Tab Ordering */
+
+.window-tabs label:has(#window-calculator) {
+    order: 0;
+}
+
+.window-tabs label:has(#window-leaderboard) {
+    order: 1;
+}
+
+.window-tabs label:has(#window-history) {
+    order: 2;
+}

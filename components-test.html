@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Qube UI Test</title>
+
+    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="styles/components.css">
+
+    <style>
+        main {
+            max-width: 760px;
+            margin: 16px auto;
+            padding: 8px;
+
+            display: grid;
+            gap: 12px;
+        }
+
+        .sample {
+            display: grid;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .demo-number {
+            width: 96px;
+        }
+
+        .sample-ranking {
+            display: grid;
+            grid-template-columns:
+                40px minmax(0, 1fr) auto;
+
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sample-rating {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .sample-change {
+            min-width: 32px;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Qube UI Test</h1>
+
+        <!-- Typography -->
+
+        <section class="sample">
+
+            <h2>Typography</h2>
+
+            <div class="ui-box ui-stack">
+
+                <h3>Regular text 16px</h3>
+
+                <small>Small text 12px</small>
+
+                <time class="ui-date" datetime="2026-12-03">
+                    12/03/2026
+                </time>
+
+                <p>
+                    Alex defeated Ben
+                    <span class="elo-positive">(+16 Elo)</span>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Controls -->
+
+        <section class="sample">
+
+            <h2>Controls</h2>
+
+            <div class="ui-row">
+
+                <button>Add Player</button>
+
+                <button class="admin-button">
+                    Admin
+                </button>
+
+                <button>Compare</button>
+
+                <button
+                    class="icon-button"
+                    aria-label="Move up"
+                >
+                    ↑
+                </button>
+
+                <button
+                    class="icon-button"
+                    aria-label="Remove"
+                >
+                    ×
+                </button>
+
+                <button disabled>Disabled</button>
+
+            </div>
+
+            <div class="ui-row">
+
+                <input
+                    class="ui-grow"
+                    placeholder="Player Name"
+                    aria-label="Player name"
+                >
+
+                <input
+                    class="demo-number"
+                    type="number"
+                    value="1000"
+                    aria-label="Starting Elo"
+                >
+
+                <select aria-label="Format">
+
+                    <option>Standard</option>
+                    <option>Reserve AB</option>
+                    <option>Otherworlds</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- Leaderboard -->
+
+        <section class="sample">
+
+            <h2>Leaderboard</h2>
+
+            <div class="ui-box sample-ranking">
+
+                <span>1</span>
+
+                <div class="ui-row">
+
+                    <span class="ui-avatar">A</span>
+                    <span>Alex</span>
+                    <span class="ui-emoji">👑 🏆</span>
+
+                </div>
+
+                <div class="sample-rating">
+
+                    <span>1046</span>
+
+                    <span class="sample-change elo-positive">
+                        +16
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="ui-box sample-ranking">
+
+                <span>2</span>
+
+                <div class="ui-row">
+
+                    <span class="ui-avatar">B</span>
+                    <span>Ben</span>
+                    <span class="ui-emoji">🔥</span>
+
+                </div>
+
+                <div class="sample-rating">
+
+                    <span>1016</span>
+
+                    <span class="sample-change elo-negative">
+                        -16
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="ui-box sample-ranking">
+
+                <span>3</span>
+
+                <div class="ui-row">
+
+                    <span class="ui-avatar">C</span>
+                    <span>Charlie</span>
+
+                </div>
+
+                <div class="sample-rating">
+
+                    <span>1000</span>
+
+                    <span class="sample-change elo-neutral">
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Records -->
+
+        <section class="sample">
+
+            <h2>All-Time Records</h2>
+
+            <div class="ui-box ui-stack">
+
+                <p>Highest Elo: Alex - 1046</p>
+
+                <p>Longest Win Streak: Ben - 3</p>
+
+            </div>
+
+        </section>
+
+        <!-- Calculator Match -->
+
+        <section class="sample">
+
+            <h2>Matches</h2>
+
+            <div class="ui-box ui-stack">
+
+                <div class="ui-row">
+
+                    <h3 class="ui-grow">Match 1</h3>
+
+                    <button
+                        class="icon-button"
+                        aria-label="Move up"
+                    >
+                        ↑
+                    </button>
+
+                    <button
+                        class="icon-button"
+                        aria-label="Remove"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+                <div class="ui-row">
+
+                    <select
+                        class="ui-grow"
+                        aria-label="First player"
+                    >
+                        <option>Alex</option>
+                    </select>
+
+                    <span>vs.</span>
+
+                    <select
+                        class="ui-grow"
+                        aria-label="Second player"
+                    >
+                        <option>Ben</option>
+                    </select>
+
+                </div>
+
+                <select aria-label="Result">
+
+                    <option>Alex Wins</option>
+                    <option>Ben Wins</option>
+                    <option>Draw</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- Historical Match -->
+
+        <section class="sample">
+
+            <h2>History</h2>
+
+            <div class="ui-box ui-stack">
+
+                <div class="ui-row">
+
+                    <h3>ELO Match</h3>
+
+                    <time
+                        class="ui-date"
+                        datetime="2026-12-03"
+                    >
+                        12/03/2026
+                    </time>
+
+                </div>
+
+                <p>Alex defeated Ben</p>
+
+                <p>
+                    Alex: 1000 → 1016
+                    <span class="elo-positive">(+16)</span>
+                </p>
+
+                <p>
+                    Ben: 1000 → 984
+                    <span class="elo-negative">(-16)</span>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

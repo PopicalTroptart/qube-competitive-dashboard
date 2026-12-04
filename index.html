@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Qube Competitive Dashboard</title>
+
+    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/calculator.css">
+    <link rel="stylesheet" href="styles/leaderboard.css">
+    <link rel="stylesheet" href="styles/history.css">
+    <link rel="stylesheet" href="styles/profiles.css">
+    <link rel="stylesheet" href="styles/admin.css">
+
+    <script src="elo.js" defer></script>
+    <script src="player-stats.js" defer></script>
+    <script src="ratings.js" defer></script>
+    <script src="display-values.js" defer></script>
+    <script src="player-view.js" defer></script>
+    <script src="leaderboard.js" defer></script>
+    <script src="history.js" defer></script>
+    <script src="history-navigation.js" defer></script>
+    <script src="calculator.js" defer></script>
+    <script src="preview.js" defer></script>
+    <script src="custom-players.js" defer></script>
+    <script src="match-rows.js" defer></script>
+    <script src="admin.js" defer></script>
+    <script src="admin-records.js" defer></script>
+    <script src="history-match-editor.js" defer></script>
+    <script src="history-draft-view.js" defer></script>
+    <script src="history-editor.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Qube Competitive Dashboard</h1>
+    </header>
+
+    <nav class="window-tabs">
+        <input type="radio" name="active-window"
+               id="window-calculator" checked>
+        <label for="window-calculator">Calculator</label>
+
+        <input type="radio" name="active-window"
+               id="window-leaderboard">
+        <label for="window-leaderboard">Leaderboard</label>
+
+        <input type="radio" name="active-window"
+               id="window-history">
+        <label for="window-history">History</label>
+    </nav>
+
+    <main class="page-columns">
+
+        <!-- Calculator -->
+
+        <section class="workspace-window calculator-window">
+
+            <div class="workspace-heading">
+                <h2>ELO Calculator</h2>
+            </div>
+
+            <section id="custom-players" class="window-group">
+                <h3>Custom Players</h3>
+
+                <form id="custom-player-form" class="controls">
+                    <input type="text" id="custom-player-name"
+                           placeholder="Player Name" required>
+
+                    <input type="number" id="custom-player-elo"
+                           value="1000" step="1"
+                           aria-label="Starting Elo" required>
+
+                    <button type="submit">Add Player</button>
+                </form>
+
+                <ul id="custom-player-list"></ul>
+                <p id="custom-player-message" role="status"></p>
+            </section>
+
+            <section class="window-group">
+                <h3 id="matches-title">Matches</h3>
+
+                <form id="calculator">
+                    <ol id="matches"></ol>
+
+                    <div class="controls">
+                        <button type="button"
+                                id="add-match" disabled>
+                            Add Match
+                        </button>
+
+                        <button type="submit"
+                                id="calculate-preview" hidden>
+                            Calculate Preview
+                        </button>
+
+                        <button type="button"
+                                id="auto-preview"
+                                class="secondary-button"
+                                aria-pressed="true">
+                            Auto Preview: On
+                        </button>
+
+                        <button type="button"
+                                id="reset-calculator">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+
+                <p id="calculator-message" role="status"></p>
+            </section>
+
+            <section class="window-group">
+                <h3>Match Results</h3>
+                <ol id="match-results"></ol>
+            </section>
+
+        </section>
+
+        <!-- Leaderboard -->
+
+        <section class="workspace-window leaderboard-window">
+
+            <div class="workspace-heading section-header">
+                <h2 id="leaderboard-title">Leaderboard</h2>
+
+                <button type="button" class="admin-button"
+                        id="manage-players-button" hidden disabled>
+                    Admin
+                </button>
+            </div>
+
+            <p id="leaderboard-preview-note" hidden>
+                Preview - Not saved
+            </p>
+
+            <section id="player-admin-panel"
+                     class="admin-panel" hidden>
+
+                <p id="player-admin-message" role="status"></p>
+            </section>
+
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Elo</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leaderboard"></tbody>
+            </table>
+
+            <section class="all-time-records">
+                <h3>All-Time Records</h3>
+
+                <p id="all-time-record">
+                    Longest Win Streak: No record yet
+                </p>
+
+                <p id="peak-elo-record">
+                    Highest Elo: No record yet
+                </p>
+            </section>
+
+        </section>
+
+        <!-- History -->
+
+        <section class="workspace-window history-window">
+
+            <div class="workspace-heading section-header">
+                <h2>History</h2>
+
+                <button type="button" class="admin-button"
+                        id="manage-history-button" hidden disabled>
+                    Admin
+                </button>
+            </div>
+
+            <section id="history-admin-panel"
+                     class="admin-panel" hidden>
+
+                <h3>Register Calculator Results</h3>
+
+                <form id="register-tournament"
+                      class="admin-form">
+
+                    <input type="text" id="tournament-name"
+                           placeholder="Tournament Name">
+
+                    <label>
+                        Date
+                        <input type="date" id="registration-date">
+                    </label>
+
+                    <div class="controls">
+                        <button type="submit" value="tournament">
+                            Register Tournament
+                        </button>
+
+                        <button type="submit" value="match">
+                            Register Matches
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="controls"
+                     style="justify-content: flex-end">
+
+                    <button type="button" id="save-history"
+                            class="admin-button">
+                        Apply
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section id="history-navigation">
+
+                <input type="search" id="history-search"
+                       placeholder="Search History..."
+                       aria-label="Search History">
+
+                <details class="history-filter-details">
+                    <summary>Sort &amp; Filter</summary>
+
+                    <div class="history-filter-grid">
+
+                        <label class="filter-full-width">
+                            Sort By
+                            <select id="history-sort">
+                                <option value="reverse" selected>
+                                    Recently Added First
+                                </option>
+
+                                <option value="order">
+                                    Oldest Added First
+                                </option>
+
+                                <option value="date-new">
+                                    Date - Newest First
+                                </option>
+
+                                <option value="date-old">
+                                    Date - Oldest First
+                                </option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Player
+                            <select id="history-player-filter">
+                                <option value="">All Players</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Record Type
+                            <select id="history-type-filter">
+                                <option value="">All Records</option>
+                                <option value="match">ELO Matches</option>
+                                <option value="tournament">Tournaments</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            From Date
+                            <input type="date" id="history-date-from">
+                        </label>
+
+                        <label>
+                            To Date
+                            <input type="date" id="history-date-to">
+                        </label>
+
+                    </div>
+
+                    <button type="button" id="clear-history-filters">
+                        Clear Filters
+                    </button>
+                </details>
+
+                <p id="history-filter-message" role="status"></p>
+            </section>
+
+            <div class="history-toolbar">
+                <button type="button" id="expand-history">
+                    Expand All
+                </button>
+            </div>
+
+            <p id="history-editor-message" role="status"></p>
+            <div id="tournament-history"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Player profiles -->
+
+    <dialog id="player-profile">
+        <div id="profile-content"></div>
+
+        <form method="dialog">
+            <button type="submit">Close</button>
+        </form>
+    </dialog>
+
+    <!-- Admin PIN -->
+
+    <dialog id="admin-pin-dialog">
+        <h2 id="admin-pin-title">Administrator PIN</h2>
+
+        <input type="text"
+               id="admin-pin-input"
+               aria-label="Administrator PIN"
+               inputmode="numeric"
+               autocomplete="off"
+               autocapitalize="off"
+               spellcheck="false"
+               data-lpignore="true"
+               data-1p-ignore="true"
+               autofocus>
+    </dialog>
+
+    <!-- Historical editing -->
+
+    <dialog id="history-edit-dialog">
+        <h2 id="history-edit-title">Edit Competitive Record</h2>
+        <div id="history-edit-content"></div>
+
+        <form method="dialog">
+            <button type="submit">Done</button>
+        </form>
+    </dialog>
+
+</body>
+</html>

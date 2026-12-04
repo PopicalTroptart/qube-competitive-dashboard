@@ -1,0 +1,302 @@
+
+@import url("./theme-base.css");
+@import url("./theme-workspaces.css");
+@import url("./theme-history.css");
+@import url("./theme-admin.css");
+@import url("./theme-profiles.css");
+@import url("./theme-alignment.css");
+
+/* Global borderless appearance */
+
+:root {
+    --border-width: 0px;
+    --panel-title-size: 24px;
+    --panel-title-line-height: 32px;
+}
+
+body,
+body *,
+body *::before,
+body *::after {
+    border-width: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Universal button appearance */
+
+body button,
+body button:hover,
+body button:active,
+body button:focus,
+body button:disabled {
+    background: var(--medium-blue) !important;
+    color: var(--white) !important;
+    border: none !important;
+    text-decoration: none;
+}
+
+body button {
+    cursor: pointer;
+}
+
+body button:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed;
+}
+
+body button:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
+/* Dropdowns and expandable controls */
+
+body select,
+body select:hover,
+body select:active,
+body select:focus {
+    background: var(--medium-blue) !important;
+    color: var(--white) !important;
+    border: none !important;
+    text-align: left;
+    text-align-last: left;
+}
+
+body select:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed;
+}
+
+body .history-filter-details > summary,
+body .profile-filter-details > summary {
+    background: var(--medium-blue) !important;
+    color: var(--white) !important;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Compact player and badge buttons */
+
+body button.player-name {
+    padding: 4px;
+    margin: 0;
+    min-height: 0;
+    line-height: 24px;
+}
+
+body button.player-badge {
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+    padding: 0;
+}
+
+/* Orange panel header bands */
+
+body .workspace-window > .workspace-heading {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 8px;
+    padding: 8px;
+    margin: -8px -8px 8px;
+
+    background: var(--orange);
+    color: var(--white);
+}
+
+body .workspace-heading h2,
+body .leaderboard-window #leaderboard-title {
+    flex: 0 1 auto;
+    order: 0;
+
+    min-width: 0;
+    margin: 0;
+
+    font-size: var(--panel-title-size);
+    line-height: var(--panel-title-line-height);
+    font-weight: 400;
+
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Yellow administrator buttons */
+
+body #manage-players-button,
+body #manage-history-button {
+    order: 1;
+    flex: 0 0 auto;
+
+    background: var(--yellow) !important;
+    color: var(--black) !important;
+
+    font-size: var(--panel-title-size);
+    line-height: var(--panel-title-line-height);
+    font-weight: 400;
+
+    min-height: 32px;
+    padding: 0 8px;
+    margin: 0;
+}
+
+/* Format selection */
+
+body .format-selector {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    order: 2;
+    gap: 4px;
+    flex: 1 1 120px;
+
+    min-width: 0;
+    max-width: 100%;
+
+    font-size: 12px;
+    line-height: 16px;
+}
+
+body .format-selector > span {
+    color: var(--white);
+}
+
+body .format-selector select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    font-size: 16px;
+}
+
+/* Format administration */
+
+body .format-admin {
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+body .format-admin h3,
+body .format-admin h4 {
+    text-align: left;
+    margin: 8px 0 4px;
+}
+
+body .format-admin > select {
+    width: 100%;
+    min-width: 0;
+}
+
+body .format-admin-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+body .format-admin-controls input {
+    flex: 1 1 100px;
+    min-width: 0;
+}
+
+body .format-admin-controls button {
+    font-size: 12px;
+    line-height: 16px;
+}
+
+body .format-membership-status {
+    padding: 4px 8px;
+    margin: 4px 0;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 12px;
+    line-height: 16px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* History editing feedback */
+
+body .editable-history-target:hover {
+    outline: none;
+}
+
+body .editable-history-target:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 950px) {
+    html body {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    body h1 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    body .window-tabs {
+        gap: 4px;
+    }
+
+    body .window-tabs label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex: 1;
+        min-width: 0;
+        min-height: 32px;
+        padding: 4px;
+
+        background: var(--medium-blue) !important;
+        color: var(--white) !important;
+
+        font-size: 16px;
+        line-height: 24px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    body .window-tabs:has(#window-calculator:checked)
+        label[for="window-calculator"],
+    body .window-tabs:has(#window-leaderboard:checked)
+        label[for="window-leaderboard"],
+    body .window-tabs:has(#window-history:checked)
+        label[for="window-history"] {
+        text-decoration: underline;
+    }
+}
+
+@media (max-width: 420px) {
+    body .window-tabs label {
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    body .profile-toolbar {
+        padding: 8px;
+    }
+
+    body .profile-player-heading {
+        gap: 4px;
+    }
+
+    body .player-avatar.profile-avatar {
+        width: 64px;
+        height: 64px;
+        font-size: 24px;
+    }
+}
